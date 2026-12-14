@@ -1,0 +1,21 @@
+---- post with major likes
+SELECT content, likes
+FROM posts
+ORDER BY likes DESC;
+
+
+---- top 3 users with the most followers
+SELECT TOP 3 name, followers
+FROM users
+ORDER BY followers DESC;
+
+
+---Percentage of likes, comments, and shares for each post:
+SELECT  content,
+    CONCAT(ROUND(CAST(likes AS DECIMAL(10,2)) * 100.0 /
+        NULLIF(likes + comments + shares, 0), 2), '%') AS likes,
+    CONCAT(ROUND(CAST(comments AS DECIMAL(10,2)) * 100.0 /
+        NULLIF(likes + comments + shares, 0), 2), '%') AS comments,
+    CONCAT(ROUND(CAST(shares AS DECIMAL(10,2)) * 100.0 /
+        NULLIF(likes + comments + shares, 0), 2), '%') AS shares
+FROM posts;
